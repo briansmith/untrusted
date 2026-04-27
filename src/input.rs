@@ -13,6 +13,8 @@
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 use crate::{no_panic, Reader};
+#[cfg(feature = "eq")]
+use constant_time_eq::constant_time_eq;
 
 /// A wrapper around `&'a [u8]` that helps in writing panic-free code.
 ///
@@ -83,6 +85,16 @@ impl<'a> Input<'a> {
 
     pub(super) fn into_value(self) -> no_panic::Slice<'a> {
         self.value
+    }
+}
+
+#[cfg(feature = "eq")]
+impl<'a> PartialEq for Input<'a> {
+    fn eq(&self, other: &Self) -> bool {
+        if self.len() != other.len() {
+            return false;
+        }
+        return constant_time_eq(self.as_slice_less_safe(), other.as_slice_less_safe());
     }
 }
 

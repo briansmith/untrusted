@@ -56,6 +56,14 @@ fn test_input_is_empty() {
     assert!(!input.is_empty());
 }
 
+#[cfg(feature = "eq")]
+#[test]
+fn test_input_eq_one() {
+    let input1 = untrusted::Input::from(b"foo");
+    let input2 = untrusted::Input::from(b"foo");
+    assert!(input1 == input2);
+}
+
 #[test]
 fn test_input_len() {
     let input = untrusted::Input::from(b"foo");
